@@ -1,0 +1,24 @@
+{
+  "evaluation_date": "2026-04-22",
+  "model": "llama-3.1-8b-instant (Groq)",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "vector_store": "FAISS",
+  "num_test_cases": 5,
+  "metrics": {
+    "average_faithfulness": 0.56,
+    "average_usefulness": 0.82
+  },
+  "per_transaction": [
+    {"id": "TXN-00001", "scenario": "Large unusual amount + high-risk country", "faithfulness": 0.80, "usefulness": 0.80},
+    {"id": "TXN-00002", "scenario": "Card testing attack", "faithfulness": 0.50, "usefulness": 0.80},
+    {"id": "TXN-00003", "scenario": "Impossible travel", "faithfulness": 0.50, "usefulness": 0.80},
+    {"id": "TXN-00004", "scenario": "Structured money laundering", "faithfulness": 0.50, "usefulness": 0.90},
+    {"id": "TXN-00005", "scenario": "Likely false positive", "faithfulness": 0.50, "usefulness": 0.80}
+  ],
+  "findings": [
+    "High usefulness indicates consistent structured output",
+    "Moderate faithfulness reveals subtle rule-description hallucinations",
+    "Systematic T-03 typology over-prediction",
+    "Correct soft-flag recommendation for false positive case"
+  ]
+}

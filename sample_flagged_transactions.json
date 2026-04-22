@@ -1,0 +1,126 @@
+{
+  "description": "5 sample flagged credit card transactions for testing the Fraud Alert Explainer. Each transaction includes card context, the transaction itself, cardholder history, and which rules fired.",
+  "transactions": [
+    {
+      "transaction_id": "TXN-00001",
+      "scenario": "Large unusual amount in unusual country",
+      "cardholder": {
+        "card_id": "card_a1b2c3",
+        "status": "Standard",
+        "home_country": "US",
+        "home_city": "Chicago, IL",
+        "avg_txn_90d_usd": 87.50,
+        "prior_countries_180d": ["US"]
+      },
+      "transaction": {
+        "amount_usd": 3250.00,
+        "merchant": "Luxury Electronics Store - Moscow",
+        "country": "RU",
+        "city": "Moscow",
+        "timestamp_local": "2024-03-14T03:42:00",
+        "channel": "card_not_present",
+        "shipping_address_match": false
+      },
+      "rules_fired": ["AMT-01", "AMT-02", "GEO-01", "GEO-02", "TOD-01"],
+      "cumulative_score": 92,
+      "action_taken": "DECLINED + SMS challenge"
+    },
+    {
+      "transaction_id": "TXN-00002",
+      "scenario": "Card testing attack (small rapid transactions)",
+      "cardholder": {
+        "card_id": "card_d4e5f6",
+        "status": "Standard",
+        "home_country": "US",
+        "home_city": "Austin, TX",
+        "avg_txn_90d_usd": 145.20,
+        "prior_countries_180d": ["US", "MX"]
+      },
+      "transaction": {
+        "amount_usd": 1.99,
+        "merchant": "Digital Content Platform",
+        "country": "US",
+        "city": "Unknown (IP-based)",
+        "timestamp_local": "2024-03-15T14:22:00",
+        "channel": "card_not_present",
+        "shipping_address_match": null,
+        "notes": "6 transactions on this card in the last 8 minutes; 4 declined, 2 approved"
+      },
+      "rules_fired": ["VEL-01", "VEL-03"],
+      "cumulative_score": 75,
+      "action_taken": "HARD FLAG - investigator review"
+    },
+    {
+      "transaction_id": "TXN-00003",
+      "scenario": "Impossible travel",
+      "cardholder": {
+        "card_id": "card_g7h8i9",
+        "status": "Platinum",
+        "home_country": "US",
+        "home_city": "New York, NY",
+        "avg_txn_90d_usd": 220.00,
+        "prior_countries_180d": ["US", "UK", "FR"]
+      },
+      "transaction": {
+        "amount_usd": 450.00,
+        "merchant": "Hotel Chain - Los Angeles",
+        "country": "US",
+        "city": "Los Angeles, CA",
+        "timestamp_local": "2024-03-16T11:05:00",
+        "channel": "card_present",
+        "notes": "Previous card-present transaction was in New York at 2024-03-16T09:30:00 (95 min earlier, 2,450 miles away)"
+      },
+      "rules_fired": ["GEO-03"],
+      "cumulative_score": 70,
+      "action_taken": "HARD FLAG - investigator review"
+    },
+    {
+      "transaction_id": "TXN-00004",
+      "scenario": "Structured round-dollar amounts to high-risk country",
+      "cardholder": {
+        "card_id": "card_j1k2l3",
+        "status": "Standard",
+        "home_country": "US",
+        "home_city": "Miami, FL",
+        "avg_txn_90d_usd": 95.00,
+        "prior_countries_180d": ["US", "CO"]
+      },
+      "transaction": {
+        "amount_usd": 2000.00,
+        "merchant": "Money Service Business - Caracas",
+        "country": "VE",
+        "city": "Caracas",
+        "timestamp_local": "2024-03-18T16:10:00",
+        "channel": "card_not_present",
+        "notes": "3rd similar transaction this week, all $2000 round-dollar to Venezuela"
+      },
+      "rules_fired": ["AMT-03", "GEO-02", "VEL-02"],
+      "cumulative_score": 85,
+      "action_taken": "DECLINED + compliance review"
+    },
+    {
+      "transaction_id": "TXN-00005",
+      "scenario": "Likely false positive - first-time international travel",
+      "cardholder": {
+        "card_id": "card_m4n5o6",
+        "status": "Standard",
+        "home_country": "US",
+        "home_city": "Seattle, WA",
+        "avg_txn_90d_usd": 55.00,
+        "prior_countries_180d": ["US"]
+      },
+      "transaction": {
+        "amount_usd": 180.00,
+        "merchant": "Restaurant - Tokyo",
+        "country": "JP",
+        "city": "Tokyo",
+        "timestamp_local": "2024-03-20T20:15:00",
+        "channel": "card_present",
+        "notes": "No travel notification on file; cardholder is likely on honeymoon based on recent airline purchase"
+      },
+      "rules_fired": ["GEO-01"],
+      "cumulative_score": 45,
+      "action_taken": "SOFT FLAG - batch review"
+    }
+  ]
+}
